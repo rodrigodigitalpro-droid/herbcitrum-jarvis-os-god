@@ -1,0 +1,106 @@
+# ──────────────────────────────────────────────────
+# PRODUTO: HERBCITRUM
+# Arquivo de treinamento para o Squad herb-marketing
+# ──────────────────────────────────────────────────
+
+name: HerbCitrum
+categoria: Suplemento Herbal Natural
+posicionamento: "O aliado natural da mulher que quer se sentir bem por dentro e por fora"
+
+# ─── BENEFÍCIOS (como comunicar para Claudinha) ───
+
+beneficios:
+  principais:
+    - "Desincha e alivia aquela sensação de barriga pesada"
+    - "Dá mais disposição e energia para o dia"
+    - "Melhora a digestão de forma natural"
+    - "Ajuda o organismo a eliminar o que não precisa"
+    - "Fortalece a imunidade"
+    - "Contribui para um visual mais saudável (pele, unhas)"
+  como_falar:
+    certo: "Eu tomei e em poucos dias a minha barriga já estava menos inchada"
+    errado: "HerbCitrum possui propriedades depurativas e hepatoprotetoras"
+
+# ─── INGREDIENTES (comunicação simplificada) ───
+
+ingredientes:
+  estrela: Citrus  # base herbal de citrus
+  como_mencionar: "feito com plantas naturais, sem química pesada"
+  angulo_emocional: "é algo que a natureza já criou, eu só descobri"
+
+# ─── FORMATO ───
+
+formato:
+  tipo: "Suplemento natural encapsulado em cápsulas"
+  uso: "Tomar 1 cápsula por dia, de preferência antes da principal refeição"
+  sabor_textura: "Cápsulas fáceis de engolir, sem gosto forte"
+
+# INSTRUÇÃO AO SQUAD:
+# Os campos acima marcados como "A definir" devem ser preenchidos
+# pelo operador antes da primeira produção de conteúdo.
+# Use o comando: *configure product
+
+# ─── PROVA SOCIAL ───
+
+prova_social:
+  tipos_aceitos:
+    - Depoimentos de clientes reais (texto + foto)
+    - Prints de conversas (com autorização)
+    - Antes e depois honestos
+    - Número de clientes satisfeitos
+  tipos_evitar:
+    - Resultados mirabolantes sem respaldo
+    - "Emagreci 20kg em 1 semana"
+    - Promessas médicas
+
+
+# ─── OFERTA COMERCIAL ───
+
+oferta:
+  link_bio: "https://pagamentonaentrega.replit.app/"
+  cta_principal: "Clica no link da bio e escolhe como quer pagar, até na entrega"
+  cta_alternativo: "Aperta no link da bio e vê as opções de pagamento seguro"
+  urgencia_possiveis:
+    - "Pagamento na entrega disponível enquanto os estoques durarem"
+    - "Condições especiais de frete e formas de pagamento podem mudar sem aviso prévio"
+    - "Garante o teu frasco enquanto ainda tem disponibilidade na sua região"
+  pagamento:
+    mensagem_principal: "Você escolhe se quer pagar antes, na entrega ou depois, do jeito que se sentir mais segura."
+    metodos_disponiveis:
+      - "Pagamento antecipado (cartão, Pix ou boleto)"
+      - "Cash on delivery (pagamento na entrega)"
+      - "Pay after delivery (pagamento após a entrega, onde disponível)"
+    proibido_afirmar:
+      - "Entrega garantida em todas as cidades sem exceção"
+      - "Parcelamento ou condições que não existem de verdade"
+
+# ─── TOM DE COMUNICAÇÃO DO PRODUTO ───
+
+comunicacao:
+  tom: "Natural, honesto, de mulher para mulher"
+  nao_e:
+    - "Milagre instantâneo"
+    - "Substituto médico"
+    - "Produto de academia"
+  e:
+    - "Aliado da rotina saudável"
+    - "Descoberta de uma mulher comum"
+    - "Algo que ela deveria ter conhecido antes"
+
+# ─── DIFERENCIAIS COMPETITIVOS ───
+
+diferenciais:
+  - "Fórmula natural / herbal"
+  - "Sem precisar mudar tudo na rotina"
+  - "Resultado que ela sente no corpo"
+  - "Preço acessível comparado ao que gasta em consultas e outros produtos"
+
+# ─── OBJEÇÕES DE PRODUTO ───
+
+objecoes:
+  - objecao: "Funciona mesmo?"
+    resposta: "Conta resultado real de uma usuária com tempo de uso específico"
+  - objecao: "É natural de verdade?"
+    resposta: "Menciona ingredientes reconhecíveis de forma casual"
+  - objecao: "Tem efeito colateral?"
+    resposta: "Destaca o caráter natural e a ausência de química agressiva"

@@ -1,0 +1,205 @@
+# intent_map.yaml — Mapeamento Declarativo de Intenções do JARVIS COO
+# ======================================================================
+# Referência para humanos e para evolução futura do sistema.
+# A detecção real usa IntentDetector em jarvis_commands.py.
+#
+# Formato de cada intenção:
+#   patterns:   lista de padrões de linguagem natural (português)
+#   action:     nome da função no CommandExecutor
+#   params:     parâmetros esperados (extraídos via regex)
+#   sensitive:  true = requer confirmação explícita do CEO
+#   policy:     safe | sensitive | blocked
+
+intents:
+
+  # ── CONTEÚDO E PRODUÇÃO ───────────────────────────────────────────────────
+
+  produce_content:
+    description: Registra conteúdos planejados no pipeline herb-marketing
+    patterns:
+      - "produz N conteúdo(s) sobre TEMA"
+      - "produz N conteúdo(s) de TEMA"
+      - "produz conteúdo sobre TEMA"
+      - "cria N conteúdos de/sobre TEMA"
+      - "Jarvis, produz 3 conteúdos sobre inchaço"
+      - "Jarvis, produz 5 conteúdos para Claudinha sobre cansaço"
+    action: produce_content
+    params:
+      dor: string       # tema/dor foco (ex: "inchaço", "cansaço", "digestão")
+      quantity: int     # número de conteúdos (default: 1)
+      content_type: string  # "video" | "teste" | "carrossel" (default: "video")
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Adiciona entradas em state.json > contents[] com status "planejado"
+      - Incrementa summary.hoje.planejados
+      - Enfileira notificação CONTENT_PLANNED
+    next_step: "Acionar @hm-orchestrator para executar a produção no squad herb-marketing"
+
+  produce_content_multi:
+    description: Registra múltiplos lotes de conteúdo em uma mensagem
+    patterns:
+      - "produz N sobre TEMA1 e M sobre TEMA2"
+      - "Jarvis, produz 3 conteúdos sobre cansaço e 2 sobre digestão"
+      - "Jarvis, produz 5 conteúdos para Claudinha sobre cansaço e faz handoff automático"
+    action: produce_content_multi
+    params:
+      batches:
+        - dor: string
+          quantity: int
+    sensitive: false
+    policy: safe
+
+  run_test:
+    description: Registra um conteúdo de teste focado em uma dor
+    patterns:
+      - "roda um teste focado em TEMA"
+      - "roda teste de TEMA"
+      - "Jarvis, roda um teste focado em inchaço hoje"
+    action: produce_content   # content_type="teste"
+    params:
+      dor: string
+      quantity: 1
+      content_type: "teste"
+    sensitive: false
+    policy: safe
+
+  # ── HANDOFF JARVIS OS ─────────────────────────────────────────────────────
+
+  handoff_to_jarvis_os:
+    description: Envia conteúdos aprovados para a produção de vídeo (Jarvis OS)
+    patterns:
+      - "faz handoff para o Jarvis OS de tudo que passou em QA"
+      - "faz handoff de tudo que já passou em QA hoje"
+      - "envia para o Jarvis OS tudo que está pronto"
+      - "manda para produção tudo que está aprovado"
+      - "envia para produção os conteúdos aprovados"
+    action: handoff_to_jarvis_os
+    params:
+      filter_type: "approved_today"   # | "all_approved" | specific content_id
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Cria integrations/jarvis-os/inputs/{content_id}/briefing.txt
+      - Cria integrations/jarvis-os/inputs/{content_id}/pacote.json
+      - Atualiza status dos conteúdos para "enviado_jarvis"
+      - Incrementa summary.hoje.enviados_jarvis
+      - Enfileira notificação HANDOFF_READY
+    next_step: "Copiar manualmente para jarvis-os/ ou usar sincronização automática"
+
+  # ── QUALIDADE E REGRAS ────────────────────────────────────────────────────
+
+  update_qa_threshold:
+    description: Ajusta o score mínimo de QA por tipo de conteúdo
+    patterns:
+      - "endurece o QA para TIPO, mínimo SCORE"
+      - "aumenta o QA mínimo para SCORE em todos os scripts de oferta leve"
+      - "QA mínimo SCORE para TIPO"
+      - "define QA de TIPO para SCORE"
+      - "Jarvis, aumenta o QA mínimo para 85 em todos os scripts de oferta leve"
+    action: update_qa_threshold
+    params:
+      score: int          # 0-100
+      content_type: string  # "all" | "oferta_leve" | "oferta" | "teste" (default: "all")
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Escreve/atualiza dashboard/qa_config.json > thresholds
+      - O agente @hm-qa (Ana) lê qa_config.json nas próximas validações
+
+  mark_red_flag_rule:
+    description: Adiciona regra automática de red flag ao sistema de QA
+    patterns:
+      - "marca qualquer conteúdo com PADRÃO como red flag automática"
+      - "qualquer conteúdo com apelo muito agressivo → red flag"
+      - "adiciona red flag para PADRÃO"
+    action: mark_red_flag_rule
+    params:
+      pattern: string   # padrão textual a detectar
+      reason: string    # justificativa (opcional)
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Adiciona entrada em dashboard/qa_config.json > red_flags[]
+
+  # ── CALENDÁRIO E ESTRATÉGIA ───────────────────────────────────────────────
+
+  update_funnel_mix:
+    description: Redefine a meta de percentual de um estágio do funil
+    patterns:
+      - "aumenta o peso de fundo de funil para 40% nas próximas duas semanas"
+      - "coloca o foco de topo em 60% esta semana"
+      - "define mix de meio para 30%"
+    action: update_funnel_mix
+    params:
+      stage: string       # "topo" | "meio" | "fundo"
+      percentage: int     # 0-100
+      timeframe: string   # "semana" | "próximas 2 semanas" | "mês" (default: "semana")
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Escreve/atualiza dashboard/funnel_config.json > targets
+      - A Sofia (estrategista) usa targets na seleção de ângulos
+
+  reorganize_calendar:
+    description: Reorienta o calendário de conteúdo com nova ênfase de funil
+    patterns:
+      - "reorganiza o calendário desta semana com ênfase em topo de funil"
+      - "reorganiza o calendário com foco em meio de funil"
+    action: reorganize_calendar
+    params:
+      emphasis: string    # "topo" | "meio" | "fundo"
+      timeframe: string   # "semana" | "próxima semana" | "próximas 2 semanas"
+    sensitive: false
+    policy: safe
+    side_effects:
+      - Escreve/atualiza dashboard/funnel_config.json > calendar
+
+  # ── PUBLICAÇÃO (SENSÍVEL) ─────────────────────────────────────────────────
+
+  publish_content:
+    description: Marca conteúdos aprovados para publicação em plataforma
+    patterns:
+      - "publica hoje todos os vídeos aprovados no Instagram"
+      - "publica no TikTok os aprovados"
+      - "Jarvis, publica hoje todos os vídeos aprovados no Instagram, mantém TikTok em rascunho"
+    action: publish_content
+    params:
+      platform: string    # "instagram" | "tiktok" | "youtube"
+      filter_type: string  # "approved" (default)
+    sensitive: true       # REQUER CONFIRMAÇÃO DO CEO
+    policy: sensitive
+    confirmation_prompt: >
+      "Ação sensível: publicação em plataforma externa. Confirme com
+      'Confirmo, Jarvis, pode aplicar'."
+    side_effects:
+      - Atualiza status dos conteúdos para "publicado"
+      - Adiciona publicacao.{platform}: "agendado" em cada conteúdo
+      - Incrementa summary.hoje.publicados
+
+# ── AÇÕES BLOQUEADAS ─────────────────────────────────────────────────────────
+
+blocked_actions:
+  mass_delete_content:
+    reason: "Irreversível — pode causar perda de dados de produção"
+    policy: blocked
+
+  change_api_keys:
+    reason: "Credenciais são gerenciadas via .env, fora do escopo do JARVIS COO"
+    policy: blocked
+
+  change_integration_credentials:
+    reason: "Mudanças em credenciais requerem processo manual controlado"
+    policy: blocked
+
+# ── LIMITES DE POLICY ─────────────────────────────────────────────────────────
+
+policy_limits:
+  qa_threshold:
+    min: 50   # JARVIS não pode baixar o QA abaixo de 50/100
+    max: 100
+  funnel_percentage:
+    min: 0
+    max: 100
+  produce_quantity_per_command:
+    max: 10   # Máximo de 10 conteúdos por comando único

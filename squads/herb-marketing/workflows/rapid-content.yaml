@@ -1,0 +1,40 @@
+name: rapid-content
+version: "1.0.0"
+description: "Produção rápida de hook + legenda apenas — para quando só precisa de texto"
+squad: herb-marketing
+trigger: "@hm-scriptwriter *write-hook {dor}"
+execution: sequential
+
+phases:
+
+  - id: hook-generation
+    name: "Gerar Hooks"
+    agent: hm-scriptwriter
+    task: hm-scriptwriter-write-hook
+    inputs:
+      - dor_foco
+      - formato_opcional
+    outputs:
+      - hooks_5_opcoes
+      - hook_recomendado
+
+  - id: caption-quick
+    name: "Legenda Rápida"
+    agent: hm-copywriter
+    task: hm-copywriter-write-caption
+    inputs:
+      - hook_recomendado
+      - dor_foco
+    outputs:
+      - legenda_basica
+      - cta
+
+  - id: quick-qa
+    name: "QA Rápido"
+    agent: hm-qa
+    task: hm-qa-validate-organic
+    inputs:
+      - hook_recomendado
+      - legenda_basica
+    outputs:
+      - qa_score_basico

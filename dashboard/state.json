@@ -1,0 +1,46 @@
+{
+  "_schema_version": "1.0.0",
+  "_description": "Dashboard de produção de conteúdo HerbCitrum",
+  "_last_updated": "2026-03-21T00:00:00",
+  "summary": {
+    "hoje": {
+      "data": "2026-03-21",
+      "planejados": 0,
+      "roteirizados": 0,
+      "enviados_jarvis": 0,
+      "videos_prontos": 0,
+      "publicados": 0
+    },
+    "semana": {
+      "inicio": "2026-03-17",
+      "fim": "2026-03-23",
+      "total_produzidos": 0,
+      "total_publicados": 0,
+      "mix_funil": {
+        "topo": 0,
+        "meio": 0,
+        "fundo": 0
+      }
+    },
+    "pipeline_status": {
+      "herb_marketing": "verde",
+      "handoff_jarvis": "verde",
+      "jarvis_producao": "verde",
+      "publicacao": "verde"
+    }
+  },
+  "contents": [],
+  "metrics": {
+    "views_total": 0,
+    "saves_total": 0,
+    "shares_total": 0,
+    "clicks_bio_total": 0,
+    "vendas_estimadas": 0
+  },
+  "qa_stats": {
+    "aprovados": 0,
+    "reprovados": 0,
+    "score_medio": 0,
+    "red_flags_disparados": 0
+  }
+}

@@ -1,0 +1,219 @@
+name: handoff-jarvis
+version: "1.0.0"
+description: >
+  Pipeline completo: produz conteúdo orgânico com o squad herb-marketing
+  e exporta no formato Jarvis OS para produção de vídeo.
+squad: herb-marketing
+trigger: "@hm-orchestrator *handoff-video {dor}"
+execution: sequential
+
+# ─── FASES ───
+
+phases:
+
+  # ──────────────────────────────────────────
+  # FASE A — Produção Interna (mesmo que content-production)
+  # ──────────────────────────────────────────
+
+  - id: phase-a1-persona
+    name: "Validação de Persona Claudinha"
+    agent: hm-persona
+    task: hm-persona-map-claudinha
+    inputs:
+      - dor_foco
+    outputs:
+      - validacao_persona
+      - insights_claudinha
+    gate:
+      condition: "validacao_persona.alinhamento != BAIXO"
+      on_fail: "Parar — dor_foco não alinhada à Claudinha. Escolha outra."
+
+  - id: phase-a2-strategy
+    name: "Ângulo Estratégico"
+    agent: hm-strategist
+    task: hm-strategist-select-angle
+    inputs:
+      - validacao_persona
+      - insights_claudinha
+      - dor_foco
+    outputs:
+      - brief_estrategico
+    gate:
+      condition: "brief_estrategico.all_fields_present"
+      on_fail: "Completar campos faltantes do brief"
+
+  - id: phase-a3-hook
+    name: "Criação de Hook"
+    agent: hm-scriptwriter
+    task: hm-scriptwriter-write-hook
+    inputs:
+      - brief_estrategico
+    outputs:
+      - hooks_5_opcoes
+      - hook_recomendado
+
+  - id: phase-a4-script
+    name: "Roteiro Completo"
+    agent: hm-scriptwriter
+    task: hm-scriptwriter-write-script
+    inputs:
+      - brief_estrategico
+      - hook_recomendado
+    outputs:
+      - roteiro_completo
+
+  - id: phase-a5-visual
+    name: "Notas de Direção Visual"
+    agent: hm-director
+    task: hm-director-write-visual-notes
+    inputs:
+      - roteiro_completo
+      - brief_estrategico
+    outputs:
+      - notas_visuais
+
+  - id: phase-a6-copy
+    name: "Legenda e CTA"
+    agent: hm-copywriter
+    task: hm-copywriter-write-caption
+    inputs:
+      - roteiro_completo
+      - notas_visuais
+    outputs:
+      - copy_completa
+
+  - id: phase-a7-qa
+    name: "QA — Organic Feel (mín. 75)"
+    agent: hm-qa
+    task: hm-qa-validate-organic
+    inputs:
+      - roteiro_completo
+      - notas_visuais
+      - copy_completa
+    outputs:
+      - qa_report
+    gate:
+      condition: "qa_report.score >= 75"
+      on_fail:
+        if: "qa_report.score >= 50"
+        then: "Retornar ao agente responsável (max 2 iterações)"
+        else: "REPROVAR — não exportar para Jarvis OS"
+
+  # ──────────────────────────────────────────
+  # FASE B — Handoff para Jarvis OS
+  # ──────────────────────────────────────────
+
+  - id: phase-b1-generate-id
+    name: "Gerar ID do Conteúdo"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: generate_id
+    inputs:
+      - dor_foco
+      - brief_estrategico
+    outputs:
+      - content_id    # ex: hm-20260320-inchaco-001
+
+  - id: phase-b2-mount-briefing
+    name: "Montar briefing.txt (formato Jarvis OS)"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: mount_briefing
+    inputs:
+      - content_id
+      - brief_estrategico
+      - hook_recomendado
+      - roteiro_completo
+      - notas_visuais
+      - copy_completa
+    outputs:
+      - briefing_jarvis_text
+    template: jarvis-briefing-template.md
+
+  - id: phase-b3-save-files
+    name: "Salvar arquivos de integração"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: save_integration_files
+    inputs:
+      - content_id
+      - briefing_jarvis_text
+      - notas_visuais
+      - copy_completa
+      - qa_report
+    outputs:
+      - integration_path   # integrations/jarvis-os/inputs/{content_id}/
+    file_outputs:
+      - path: "integrations/jarvis-os/inputs/{content_id}/briefing.txt"
+        content: briefing_jarvis_text
+      - path: "integrations/jarvis-os/inputs/{content_id}/notas_visuais.txt"
+        content: notas_visuais
+      - path: "integrations/jarvis-os/inputs/{content_id}/legenda_cta.txt"
+        content: copy_completa
+      - path: "integrations/jarvis-os/inputs/{content_id}/pacote.json"
+        content: full_package_json
+
+  - id: phase-b4-update-dashboard
+    name: "Atualizar Dashboard"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: update_dashboard
+    inputs:
+      - content_id
+      - dor_foco
+      - brief_estrategico
+      - qa_report
+      - integration_path
+    outputs:
+      - dashboard_entry
+    file_outputs:
+      - path: "dashboard/state.json"
+        operation: append_to_array  # adiciona ao array 'contents'
+
+  - id: phase-b5-notify
+    name: "Escrever Notificação"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: write_notification
+    inputs:
+      - content_id
+      - dor_foco
+      - qa_report
+      - integration_path
+    outputs:
+      - notification_entry
+    file_outputs:
+      - path: "notifications/outbox.json"
+        operation: append_to_array  # adiciona ao array de notificações pendentes
+
+  - id: phase-b6-report
+    name: "Relatório Final para Operador"
+    agent: hm-orchestrator
+    task: hm-orchestrator-handoff-video
+    step: display_report
+    inputs:
+      - content_id
+      - dor_foco
+      - qa_report
+      - integration_path
+    outputs:
+      - report_display  # exibe no terminal
+
+# ─── TRATAMENTO DE ERROS ───
+
+error_handling:
+  max_qa_iterations: 2
+  on_red_flag: "REPROVAR imediatamente — não exportar"
+  on_timeout: "Notificar operador via notifications/outbox.json"
+  on_file_write_error: "Logar em integrations/jarvis-os/errors.log"
+
+# ─── RESULTADO FINAL ───
+
+outputs_summary:
+  primary: "integrations/jarvis-os/inputs/{content_id}/briefing.txt"
+  secondary:
+    - "integrations/jarvis-os/inputs/{content_id}/notas_visuais.txt"
+    - "integrations/jarvis-os/inputs/{content_id}/legenda_cta.txt"
+    - "integrations/jarvis-os/inputs/{content_id}/pacote.json"
+  state: "dashboard/state.json"
+  notifications: "notifications/outbox.json"

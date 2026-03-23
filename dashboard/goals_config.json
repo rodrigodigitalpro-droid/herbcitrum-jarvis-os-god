@@ -1,0 +1,51 @@
+{
+  "_schema_version": "v2",
+  "_description": "Metas de produção HerbCitrum — Política V2",
+  "_updated_at": "2026-03-21T00:00:00",
+  "_updated_by": "JARVIS COO (God Mode fix — 2026-03-21)",
+  "daily": {
+    "stories": {
+      "min": 5,
+      "max": 10
+    },
+    "publicacoes_posts": 3,
+    "conteudos": 5,
+    "videos": 2,
+    "publicacoes": 1,
+    "handoffs": 2
+  },
+  "weekly": {
+    "conteudos": 30,
+    "videos": 10,
+    "publicacoes": 7,
+    "handoffs": 10
+  },
+  "history": [
+    {
+      "timestamp": "2026-03-21T00:00:00",
+      "action": "bulk_update",
+      "previous": {
+        "daily": {
+          "conteudos": 5,
+          "videos": 2,
+          "publicacoes": 1,
+          "handoffs": 2
+        },
+        "weekly": {
+          "conteudos": 30,
+          "videos": 10,
+          "publicacoes": 7,
+          "handoffs": 10
+        }
+      },
+      "applied": {
+        "_schema_version": "v2",
+        "daily": {
+          "stories": {"min": 5, "max": 10},
+          "publicacoes_posts": 3
+        }
+      },
+      "by": "God Mode (correção de persistência)"
+    }
+  ]
+}

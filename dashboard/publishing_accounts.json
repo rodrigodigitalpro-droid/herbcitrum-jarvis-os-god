@@ -1,0 +1,27 @@
+{
+  "_schema_version": "v1",
+  "_description": "Contas conectadas para publicação HerbCitrum",
+  "_regra": "Nenhuma conta deve ter autopost:true enquanto não houver integração real implementada e testada.",
+  "accounts": [
+    {
+      "id": "ig_herbcitrum_shape",
+      "plataforma": "instagram",
+      "handle": "@herbcitrum.shape",
+      "tipo": "organico",
+      "status": "autopost_ativo",
+      "autopost": true,
+      "ultimo_check": "2026-03-22T07:10:03.443667",
+      "detalhes": "Autopost via Instagram Graph API ativo. Página: Rodrigo Felix (ID: 491181180739605). Instagram Business ID: não encontrado. Tokens gerenciados pelo Jarvis OS. Último login OAuth: 2026-03-22 07:10."
+    },
+    {
+      "id": "tt_herbcitrum_shape",
+      "plataforma": "tiktok",
+      "handle": "@herbcitrum.shape",
+      "tipo": "organico",
+      "status": "nao_configurada",
+      "autopost": false,
+      "ultimo_check": null,
+      "detalhes": "Conta ainda não integrada via API oficial (TikTok Content Posting API). Publicação depende de postagem manual pelo time."
+    }
+  ]
+}

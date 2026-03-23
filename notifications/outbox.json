@@ -1,0 +1,90 @@
+{
+  "_schema_version": "1.0.0",
+  "_description": "Fila de saída de notificações — herb-marketing / HerbCitrum System",
+  "_instrucao": "Notificações aqui ainda não foram enviadas. O sender.py processa e move para 'sent'.",
+  "pending": [
+    {
+      "id": "8def868a",
+      "evento": "CONTENT_PLANNED",
+      "content_id": "hm-20260321-digest-o-pesada-001",
+      "dados": {
+        "dor": "digestão pesada",
+        "quantity": 2,
+        "ids": [
+          "hm-20260321-digest-o-pesada-001",
+          "hm-20260321-digest-o-pesada-002"
+        ]
+      },
+      "timestamp": "2026-03-21T08:35:04.597527",
+      "canais": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "2fa41b3a",
+      "evento": "CONTENT_PLANNED",
+      "content_id": "hm-20260321-digest-o-pesada-001",
+      "dados": {
+        "dor": "digestão pesada",
+        "quantity": 2,
+        "ids": [
+          "hm-20260321-digest-o-pesada-001",
+          "hm-20260321-digest-o-pesada-002"
+        ]
+      },
+      "timestamp": "2026-03-21T08:35:15.020197",
+      "canais": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "14a15017",
+      "evento": "CONTENT_PLANNED",
+      "content_id": "hm-20260321-digest-o-pesada-001",
+      "dados": {
+        "dor": "digestão pesada",
+        "quantity": 2,
+        "ids": [
+          "hm-20260321-digest-o-pesada-001",
+          "hm-20260321-digest-o-pesada-002"
+        ]
+      },
+      "timestamp": "2026-03-21T08:35:39.834912",
+      "canais": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "notif-gemini-key-20260321084538",
+      "timestamp": "2026-03-21T08:45:38.247308",
+      "evento": "gemini_api_key_error",
+      "tipo": "gemini_api_key_error",
+      "prioridade": "critica",
+      "canais": [
+        "outbox",
+        "whatsapp",
+        "telegram"
+      ],
+      "mensagem": "ALERTA: a chave da Gemini usada pela dashboard HerbCitrum está inválida/expirada. Gere nova key e atualize GEMINI_API_KEY no servidor o quanto antes.",
+      "content_id": null,
+      "status": "pending"
+    },
+    {
+      "id": "notif-gemini-key-20260321090158",
+      "timestamp": "2026-03-21T09:01:58.930529",
+      "evento": "gemini_api_key_error",
+      "tipo": "gemini_api_key_error",
+      "prioridade": "critica",
+      "canais": [
+        "outbox",
+        "whatsapp",
+        "telegram"
+      ],
+      "mensagem": "ALERTA: a chave da Gemini usada pela dashboard HerbCitrum está inválida/expirada. Gere nova key e atualize GEMINI_API_KEY no servidor o quanto antes.",
+      "content_id": null,
+      "status": "pending"
+    }
+  ],
+  "sent": [],
+  "failed": []
+}

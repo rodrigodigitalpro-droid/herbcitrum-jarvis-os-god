@@ -1,0 +1,118 @@
+name: "herb-marketing"
+version: "1.0.0"
+description: >
+  Squad autônomo de marketing de conteúdo orgânico para HerbCitrum.
+  Produz vídeos que vendem sem cara de anúncio, gerando desejo real e
+  cliques no link da bio na persona Claudinha.
+author: "Synkra AIOX"
+license: MIT
+slashPrefix: "hm"
+
+aios:
+  minVersion: "2.1.0"
+  type: squad
+
+# ─── COMPONENTES ───
+
+components:
+  agents:
+    - hm-orchestrator.md
+    - hm-persona.md
+    - hm-strategist.md
+    - hm-scriptwriter.md
+    - hm-director.md
+    - hm-copywriter.md
+    - hm-qa.md
+  tasks:
+    - hm-orchestrator-produce-content.md
+    - hm-orchestrator-handoff-video.md
+    - hm-persona-map-claudinha.md
+    - hm-strategist-select-angle.md
+    - hm-scriptwriter-write-hook.md
+    - hm-scriptwriter-write-script.md
+    - hm-director-write-visual-notes.md
+    - hm-copywriter-write-caption.md
+    - hm-qa-validate-organic.md
+    - hm-strategist-plan-calendar.md
+  workflows:
+    - content-production.yaml
+    - handoff-jarvis.yaml
+    - rapid-content.yaml
+    - content-calendar.yaml
+  checklists:
+    - organic-feel-checklist.md
+    - script-quality-checklist.md
+  templates:
+    - script-template.md
+    - caption-template.md
+    - content-brief-template.md
+    - jarvis-briefing-template.md
+  tools: []
+  scripts:
+    - "../../notifications/sender.py"
+
+# ─── CONFIG ───
+
+config:
+  extends: none
+  coding-standards: config/coding-standards.md
+  tech-stack: config/tech-stack.md
+  source-tree: config/source-tree.md
+
+# ─── PRODUTO E PERSONA ───
+
+product:
+  name: HerbCitrum
+  category: Saúde Natural / Suplemento Herbal
+  persona: Claudinha
+  persona-file: data/claudinha-persona.yaml
+  product-file: data/herbcitrum-product.yaml
+
+# ─── CANAIS ───
+
+channels:
+  primary:
+    - Instagram Reels
+    - TikTok
+  secondary:
+    - YouTube Shorts
+    - WhatsApp Status
+
+# ─── INTEGRAÇÕES ───
+
+integrations:
+  jarvis_os:
+    enabled: true
+    input_path: "integrations/jarvis-os/inputs/"
+    briefing_format: "jarvis-briefing-template.md"
+    target_file: "squads/squad1_content/data/briefing.txt"
+    jarvis_command: "python coo_jarvis.py"
+  dashboard:
+    state_file: "dashboard/state.json"
+    schema_version: "1.0.0"
+  notifications:
+    config_file: "config/notifications.yaml"
+    outbox_file: "notifications/outbox.json"
+    sender_script: "notifications/sender.py"
+
+# ─── DEPENDÊNCIAS ───
+
+dependencies:
+  node: []
+  python:
+    - pyyaml
+    - requests
+  squads: []
+
+# ─── TAGS ───
+
+tags:
+  - marketing
+  - conteudo-organico
+  - video
+  - saude-natural
+  - herbcitrum
+  - claudinha
+  - social-media
+  - reels
+  - tiktok

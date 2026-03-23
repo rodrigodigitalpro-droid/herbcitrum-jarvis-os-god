@@ -1,0 +1,158 @@
+# ──────────────────────────────────────────────────
+# PERSONA: CLAUDINHA
+# Arquivo de treinamento para o Squad herb-marketing
+# ──────────────────────────────────────────────────
+
+name: Claudinha
+arquetype: "A Mulher Real que Quer Resultados Sem Enganação"
+
+# ─── QUEM É ELA ───
+
+demographics:
+  idade: "35–52 anos"
+  genero: Feminino
+  localizacao: "Brasil — cidades médias e grandes"
+  escolaridade: "Médio completo / Superior incompleto ou completo"
+  renda: "R$ 2.500–7.000/mês"
+  estado_civil: "Casada, divorciada ou mãe solo"
+  filhos: "1–3 filhos, geralmente adolescentes"
+  profissao: "Autônoma, CLT, profissional de saúde nível técnico, professora, empreendedora de pequeno porte"
+
+# ─── CONTEXTO DE VIDA ───
+
+vida_cotidiana:
+  rotina: "Acorda cedo, cuida da família, trabalha, resolve a casa"
+  tempo_livre: "Escasso — busca soluções rápidas e eficientes"
+  digital: "Passa 2–4h no celular por dia, principalmente no Instagram e TikTok"
+  consumo_conteudo:
+    - Reels de saúde e bem-estar
+    - Conteúdos de transformação real (antes/depois honestos)
+    - Dicas de rotina matinal
+    - Depoimentos de mulheres como ela
+    - "Coisas que aprendi tarde" / "ninguém me contou isso"
+  nao_consome:
+    - Conteúdo muito técnico ou acadêmico
+    - "Propagandas disfarçadas de conselho"
+    - Influencers que parecem distantes da realidade
+    - Antes/depois obviamente manipulados
+
+# ─── DORES PRINCIPAIS ───
+
+dores:
+  fisicas:
+    - "Barriga empachada / inchaço frequente"
+    - "Cansaço constante, mesmo dormindo"
+    - "Digestão lenta, prisão de ventre"
+    - "Peso que não sai mesmo com dieta"
+    - "Imunidade baixa — fica doente com frequência"
+    - "Skin que perdeu o viço"
+  emocionais:
+    - "Se sente culpada por não cuidar melhor de si"
+    - "Falta tempo e energia para tudo"
+    - "Já tentou muita coisa e não viu resultado"
+    - "Tem medo de mais um produto que não funciona"
+    - "Não quer parecer ingênua comprando mais uma promessa"
+  sociais:
+    - "Quer se sentir bem para sair, tirar foto, se olhar no espelho"
+    - "Não quer depender de médico para cada coisa"
+    - "Quer ter energia para acompanhar os filhos"
+
+# ─── DESEJOS E SONHOS ───
+
+desejos:
+  imediatos:
+    - "Desinchar até o fim de semana"
+    - "Ter mais energia de manhã"
+    - "Ir ao banheiro regulada"
+    - "Sentir que está fazendo algo de bom pelo corpo"
+  profundos:
+    - "Ser a versão mais saudável e bonita de si mesma"
+    - "Ter uma rotina que funciona e que ela consegue manter"
+    - "Sentir orgulho quando se olhar no espelho"
+    - "Mostrar para o marido, filhos e amigas que ela cuida de si"
+
+# ─── OBJEÇÕES COMUNS ───
+
+objecoes:
+  - objecao: "Já tentei de tudo, nada funciona pra mim"
+    resposta_no_conteudo: "Depoimento de mulher que dizia a mesma coisa + resultado específico"
+  - objecao: "É caro, não tenho dinheiro"
+    resposta_no_conteudo: "Comparação com o que ela já gasta em remédio/médico/outros suplementos"
+  - objecao: "Parece propaganda"
+    resposta_no_conteudo: "Mostrar uso real no dia a dia, sem roteiro óbvio, sem fundo infinito"
+  - objecao: "Tenho medo de efeito colateral"
+    resposta_no_conteudo: "Mencionar ingredientes naturais de forma casual, não como argumento de venda"
+  - objecao: "Vou pensar"
+    resposta_no_conteudo: "Urgência real (estoque, resultado acumulativo) + facilidade do link na bio"
+
+# ─── GATILHOS EMOCIONAIS ───
+
+gatilhos:
+  compra:
+    - "Identificação com a personagem / criadora"
+    - "Prova social de mulheres parecidas com ela"
+    - "Resultado específico e mensurável"
+    - "Facilidade de acesso (link na bio, poucos passos)"
+    - "Sentimento de que ela também merece"
+  engajamento:
+    - "Abertura que a inclui diretamente ('se você tem...')"
+    - "Curiosidade ('você sabia que...')"
+    - "Identificação com a dor ('eu passava o dia...')"
+    - "Promessa de resultado sem esforço absurdo"
+
+# ─── LINGUAGEM DA CLAUDINHA ───
+
+vocabulario:
+  usa:
+    - "Nossa"
+    - "Gente"
+    - "Eu não sabia que..."
+    - "Me ajudou muito"
+    - "Tô amando"
+    - "Sério que funcionou"
+    - "Muda a vida"
+    - "Recomendo demais"
+    - "Tava me sentindo péssima"
+    - "Agora tô bem melhor"
+  nao_usa:
+    - "Biomodulação celular"
+    - "Ativo fitoterápico"
+    - "Sinergismo herbáceo"
+    - Termos muito técnicos sem explicação
+  tom:
+    - Caloroso
+    - Direto
+    - Como uma amiga contando uma descoberta
+    - Nunca pedante
+    - Nunca distante
+
+# ─── PLATAFORMAS QUE ELA USA ───
+
+plataformas:
+  instagram:
+    comportamento: "Consome Reels no feed e Explore. Salva conteúdos úteis. Compra pelo link na bio."
+    melhor_horario: "6h–8h (manhã), 12h–13h (almoço), 20h–22h (noite)"
+    formato_ideal: "Reels verticais 9:16, 30–60s, legenda curta com CTA"
+  tiktok:
+    comportamento: "Consome no For You. Compartilha com amigas via DM. Segue perfis que parecem reais."
+    melhor_horario: "19h–22h"
+    formato_ideal: "Vídeo vertical, primeiros 3s críticos, áudio original ou trend"
+  whatsapp:
+    comportamento: "Encaminha para grupos de amigas e família quando se identifica muito"
+
+# ─── COMO ELA DESCOBRE NOVOS PRODUTOS ───
+
+jornada_descoberta:
+  etapas:
+    1: "Vê um vídeo no Explore/For You que fala de uma dor que ela tem"
+    2: "Assiste até o final porque se identificou"
+    3: "Salva ou segue o perfil"
+    4: "Vê mais vídeos do mesmo perfil"
+    5: "Clica no link da bio quando sente confiança suficiente"
+    6: "Compra se o processo for simples e o preço fizer sentido"
+  aceleradores:
+    - "Urgência real"
+    - "Desconto limitado"
+    - "Frete grátis"
+    - "Garantia clara"
+    - "Depoimentos de compradoras satisfeitas"

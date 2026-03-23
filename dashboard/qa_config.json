@@ -1,0 +1,12 @@
+{
+  "_description": "Configuração de QA do JARVIS COO — thresholds e regras de red flag",
+  "_updated_at": "2026-03-21T00:00:00",
+  "_updated_by": "sistema (valor inicial)",
+  "thresholds": {
+    "all": 75,
+    "oferta_leve": 75,
+    "oferta": 70,
+    "teste": 60
+  },
+  "red_flags": []
+}

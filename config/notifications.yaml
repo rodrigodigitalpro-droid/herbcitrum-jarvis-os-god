@@ -1,0 +1,167 @@
+# ──────────────────────────────────────────────────
+# CONFIGURAÇÃO DE NOTIFICAÇÕES — HerbCitrum System
+# ──────────────────────────────────────────────────
+# Este arquivo define os eventos, payloads e canais de notificação.
+# As notificações são escritas em notifications/outbox.json.
+# Para ativar WhatsApp/Telegram real, configure as integrações abaixo.
+# ──────────────────────────────────────────────────
+
+version: "1.0.0"
+
+# ─── DESTINATÁRIO ───
+
+destinatario:
+  nome: "Rodrigo"
+  papel: "CEO"
+  # Configure os canais abaixo quando tiver as credenciais:
+  whatsapp_number: ""          # ex: "+5511999999999"
+  telegram_chat_id: ""         # ex: "123456789"
+  telegram_bot_token: ""       # obtido via @BotFather
+
+# ─── CANAIS ───
+
+canais:
+  whatsapp:
+    enabled: false             # Mudar para true quando configurar
+    provider: "evolution_api"  # ou "wapi", "z-api", "twilio"
+    webhook_url: ""            # URL do seu provedor WhatsApp
+    _nota: "Para ativar: configure um bot WhatsApp via Evolution API ou Z-API"
+
+  telegram:
+    enabled: false             # Mudar para true quando configurar
+    bot_token: ""              # TOKEN do bot (do @BotFather no Telegram)
+    chat_id: ""                # Seu chat ID (use @userinfobot para descobrir)
+    _nota: "Para ativar: crie um bot no Telegram via @BotFather, pegue o token e o chat_id"
+
+  outbox:
+    enabled: true              # SEMPRE ativo — escreve em notifications/outbox.json
+    path: "notifications/outbox.json"
+
+# ─── EVENTOS QUE DISPARAM NOTIFICAÇÃO ───
+
+eventos:
+
+  CONTENT_PLANNED:
+    descricao: "Conteúdo adicionado ao calendário"
+    canais: [outbox]           # por enquanto só outbox; adicionar whatsapp/telegram quando configurar
+    prioridade: baixa
+    template: |
+      📅 PLANEJADO | {content_id}
+      Dor: {dor_foco} | Tipo: {tipo_conteudo} | Funil: {funil}
+      Data alvo: {data_alvo}
+
+  CONTENT_READY:
+    descricao: "Roteiro aprovado pelo QA — pronto para handoff ao Jarvis"
+    canais: [outbox, whatsapp, telegram]
+    prioridade: alta
+    template: |
+      ✅ ROTEIRO APROVADO | {content_id}
+      Dor: {dor_foco} | QA Score: {qa_score}/100
+      Tipo: {tipo_conteudo} | Funil: {funil}
+
+      📁 Briefing em:
+      integrations/jarvis-os/inputs/{content_id}/briefing.txt
+
+      ▶ Para gerar o vídeo:
+      1. Copie briefing.txt para jarvis-os/data/
+      2. Execute: python coo_jarvis.py
+      Responda OK para confirmar ou AJUSTAR para revisar.
+
+  HANDOFF_READY:
+    descricao: "Briefing exportado para Jarvis OS — pronto para produção de vídeo"
+    canais: [outbox, whatsapp, telegram]
+    prioridade: alta
+    template: |
+      🚀 HANDOFF PRONTO | {content_id}
+      Dor: {dor_foco} | QA: {qa_score}/100
+
+      📁 Arquivos prontos em:
+      integrations/jarvis-os/inputs/{content_id}/
+
+      ▶ Próximo passo:
+      cd ../jarvis-os/squads/squad1_content
+      cp ../../jarvis-os-god/integrations/jarvis-os/inputs/{content_id}/briefing.txt data/briefing.txt
+      python coo_jarvis.py
+
+  VIDEO_READY:
+    descricao: "Vídeo gerado pelo Jarvis OS — pronto para publicação"
+    canais: [outbox, whatsapp, telegram]
+    prioridade: urgente
+    template: |
+      🎬 VÍDEO PRONTO | {content_id}
+      Dor: {dor_foco}
+
+      📂 Localização:
+      jarvis-os/squads/squad1_content/output/publicar_hoje/
+
+      Legenda sugerida:
+      {legenda_cta}
+
+      ▶ Responda PUBLICAR para confirmar ou AGUARDAR para segurar.
+
+  QA_FAILED:
+    descricao: "Conteúdo reprovado no QA — intervenção necessária"
+    canais: [outbox, whatsapp, telegram]
+    prioridade: urgente
+    template: |
+      ❌ QA REPROVADO | {content_id}
+      Dor: {dor_foco} | Score: {qa_score}/100
+
+      Motivos da reprovação:
+      {qa_feedback}
+
+      O sistema tentará retrabalho automático (max 2x).
+      Responda RECRIAR para recomeçar do zero ou AJUSTAR para revisar.
+
+  CALENDAR_GENERATED:
+    descricao: "Calendário semanal/mensal gerado"
+    canais: [outbox]
+    prioridade: baixa
+    template: |
+      📆 CALENDÁRIO GERADO
+      Período: {periodo}
+      Total de conteúdos: {total}
+      Mix: Topo {topo}% | Meio {meio}% | Fundo {fundo}%
+      Ver detalhes em: dashboard/state.json
+
+  SYSTEM_ERROR:
+    descricao: "Erro crítico no sistema que requer atenção"
+    canais: [outbox, whatsapp, telegram]
+    prioridade: critica
+    template: |
+      🚨 ERRO DO SISTEMA
+      Módulo: {modulo}
+      Erro: {erro}
+      Ação sugerida: {acao}
+
+# ─── COMO CONECTAR WHATSAPP/TELEGRAM ───
+
+setup_guide:
+  whatsapp:
+    opcao_a:
+      nome: "Evolution API (self-hosted, gratuito)"
+      passos:
+        1: "Clone: github.com/EvolutionAPI/evolution-api"
+        2: "Configure com Docker Compose"
+        3: "Conecte seu WhatsApp Business via QR code"
+        4: "Configure webhook_url neste arquivo"
+        5: "Mude whatsapp.enabled para true"
+
+    opcao_b:
+      nome: "Z-API (pago, mais simples)"
+      passos:
+        1: "Crie conta em z-api.io"
+        2: "Conecte seu WhatsApp"
+        3: "Copie a Instance ID e o Token"
+        4: "Configure webhook_url como: https://api.z-api.io/instances/{id}/token/{token}/send-text"
+        5: "Mude whatsapp.enabled para true"
+
+  telegram:
+    passos:
+      1: "Abra Telegram e encontre @BotFather"
+      2: "Digite /newbot e siga as instruções"
+      3: "Copie o token fornecido → cole em telegram.bot_token"
+      4: "Inicie uma conversa com seu bot"
+      5: "Abra @userinfobot para descobrir seu chat_id → cole em telegram.chat_id"
+      6: "Mude telegram.enabled para true"
+      7: "O script notifications/sender.py vai ler este config e enviar automaticamente"

@@ -1,0 +1,238 @@
+# ──────────────────────────────────────────────────
+# TIPOS DE CONTEÚDO — HerbCitrum Squad
+# Biblioteca de formatos para vídeo orgânico
+# ──────────────────────────────────────────────────
+
+# Regra de ouro: NUNCA pareça propaganda.
+# Pareça uma mulher real contando uma descoberta para uma amiga.
+
+tipos:
+
+  # ───────────────────────────────────────────
+  # FORMATO 1: DESCOBERTA
+  # ───────────────────────────────────────────
+  descoberta:
+    nome: "A Descoberta"
+    descricao: "Criadora conta como descobriu o produto de forma genuína"
+    gatilho_emocional: Curiosidade + Identificação
+    estrutura:
+      hook: "Eu não sabia que meu [problema] tinha solução tão simples..."
+      desenvolvimento: "Conta o problema real que tinha, a busca por solução, o momento que encontrou"
+      prova: "Resultado específico e com prazo real"
+      cta: "Deixa o link na bio pra quem quiser saber mais"
+    duracao_ideal: "30–45 segundos"
+    visual: "Rosto da criadora, ambiente real (cozinha, quarto, banheiro), sem fundo liso"
+    exemplos_hook:
+      - "Eu passei 3 anos com aquela barriga inchada toda santa manhã..."
+      - "Ninguém me disse que isso podia mudar tão rápido..."
+      - "Eu achei que era normal se sentir tão cansada assim..."
+
+  # ───────────────────────────────────────────
+  # FORMATO 2: ROTINA MATINAL
+  # ───────────────────────────────────────────
+  rotina_matinal:
+    nome: "Rotina de Manhã"
+    descricao: "Day-in-the-life mostrando o produto integrado à rotina real"
+    gatilho_emocional: Aspiração + Identificação
+    estrutura:
+      hook: "Minha rotina de manhã que mudou minha disposição"
+      desenvolvimento: "Sequência visual de manhã — acordar, tomar o produto, outros hábitos"
+      produto: "Aparece de forma natural, não forçada"
+      cta: "Quem quiser saber o que uso, link na bio"
+    duracao_ideal: "45–60 segundos"
+    visual: "Luz natural, ambiente aconchegante, estética limpa mas real"
+    observacao: "Produto aparece 1x, de forma casual. Nunca é o foco visual."
+
+  # ───────────────────────────────────────────
+  # FORMATO 3: BEFORE/AFTER EMOCIONAL
+  # ───────────────────────────────────────────
+  before_after_emocional:
+    nome: "Antes e Depois (Emocional)"
+    descricao: "Não é foto de corpo — é como ela SE SENTIA antes x depois"
+    gatilho_emocional: Identificação + Esperança
+    estrutura:
+      hook: "Antes eu acordava assim... agora é diferente"
+      antes: "Descrição vívida de como era a dor/o problema"
+      depois: "Como ela se sente agora, com especificidade"
+      transicao: "O que mudou (produto + hábitos)"
+      cta: "Link na bio"
+    duracao_ideal: "30–50 segundos"
+    visual: "Dois momentos: câmera menos curada (antes) vs mais presente (depois)"
+    aviso: "NUNCA prometer resultado médico. Falar de sensação, não de cura."
+
+  # ───────────────────────────────────────────
+  # FORMATO 4: RESPOSTA AO COMENTÁRIO
+  # ───────────────────────────────────────────
+  resposta_comentario:
+    nome: "Respondendo Vocês"
+    descricao: "Responde uma pergunta real (ou simulada) da audiência"
+    gatilho_emocional: Confiança + Comunidade
+    estrutura:
+      hook: "Muita gente me perguntou isso... então vou responder"
+      pergunta: "Mostra ou lê o comentário/pergunta"
+      resposta: "Responde honestamente, sem roteiro óbvio"
+      cta: "Mais informações no link da bio"
+    duracao_ideal: "20–40 segundos"
+    visual: "Simples, rosto da criadora, texto na tela com a pergunta"
+    dica: "Funciona muito bem depois de um vídeo viral — criar continuidade"
+
+  # ───────────────────────────────────────────
+  # FORMATO 5: DEPOIMENTO DE TERCEIRA
+  # ───────────────────────────────────────────
+  depoimento_terceira:
+    nome: "Depoimento de Cliente"
+    descricao: "Mostra resultado de outra pessoa (com autorização)"
+    gatilho_emocional: Prova Social + Confiança
+    estrutura:
+      hook: "Ela me mandou isso depois de [X dias/semanas]..."
+      depoimento: "Print/vídeo/áudio do resultado real"
+      contexto: "Criadora comenta com naturalidade"
+      cta: "Se quiser tentar também, link na bio"
+    duracao_ideal: "30–45 segundos"
+    visual: "Print de conversa ou rosto da cliente (se possível)"
+    aviso: "Sempre pedir autorização antes de usar depoimento de cliente"
+
+  # ───────────────────────────────────────────
+  # FORMATO 6: EDUCATIVO DISFARÇADO
+  # ───────────────────────────────────────────
+  educativo:
+    nome: "Você Sabia?"
+    descricao: "Ensina algo sobre saúde/bem-estar, produto aparece naturalmente"
+    gatilho_emocional: Curiosidade + Autoridade
+    estrutura:
+      hook: "Você sabia que [fato surpreendente sobre o problema]?"
+      educacao: "Explica de forma simples e acessível"
+      conexao: "Conecta com a solução natural (produto)"
+      cta: "Deixo o que uso no link da bio"
+    duracao_ideal: "30–60 segundos"
+    visual: "Texto animado + rosto, ou rosto falando direto para câmera"
+    dica: "Quanto mais surpreendente o fato, melhor o hook"
+
+  # ───────────────────────────────────────────
+  # FORMATO 7: POV / IDENTIFICAÇÃO
+  # ───────────────────────────────────────────
+  pov:
+    nome: "POV"
+    descricao: "Coloca a Claudinha na situação diretamente"
+    gatilho_emocional: Identificação Imediata
+    estrutura:
+      hook: "POV: você finalmente achou algo que funciona de verdade"
+      desenvolvimento: "Cena ou narração da transformação"
+      cta: "Link na bio"
+    duracao_ideal: "15–30 segundos"
+    visual: "Texto na tela + ambiente sugestivo, pode usar trending audio"
+    dica: "Funciona muito bem no TikTok com som em alta"
+
+  # ───────────────────────────────────────────
+  # FORMATO 8: STORYTELLING / DESABAFO
+  # ───────────────────────────────────────────
+  storytelling:
+    nome: "Desabafo / Storytelling"
+    descricao: "Conta uma história real de frustração e virada — forma mais poderosa de identificação"
+    funil: topo
+    gatilho_emocional: Identificação + Catarse
+    estrutura:
+      hook: "Eu já tentei de tudo... dieta, remédio, academia. Nada funcionava."
+      desenvolvimento: "A dor em detalhes vívidos — o dia a dia da frustração"
+      virada: "O que mudou, de forma natural e crível"
+      cta: "Se você passa por isso também, o que uso tá no link da bio"
+    duracao_ideal: "40–60 segundos"
+    visual: "Rosto expressivo, câmera próxima, ambiente doméstico aconchegante"
+    dica: "Quanto mais específico o desabafo, mais a Claudinha se vê. Evite generalidades."
+
+  # ───────────────────────────────────────────
+  # FORMATO 9: BASTIDOR / DIÁRIO
+  # ───────────────────────────────────────────
+  bastidor:
+    nome: "Bastidor / Diário"
+    descricao: "Mostra o dia a dia real — resposta a comentários, dúvidas frequentes, atualização de resultado"
+    funil: meio
+    gatilho_emocional: Confiança + Proximidade
+    estrutura:
+      hook: "Vou responder as dúvidas mais comuns que vocês me mandam"
+      desenvolvimento: "Responde 2–3 perguntas reais de forma honesta e descontraída"
+      cta: "Qualquer dúvida, me manda aqui ou clica no link da bio"
+    duracao_ideal: "20–40 segundos"
+    visual: "Simples, sem produção — como se fosse uma resposta de stories"
+    dica: "Funciona muito bem em sequência depois de vídeos com alto engajamento"
+
+  # ───────────────────────────────────────────
+  # FORMATO 10: OFERTA LEVE / URGÊNCIA ORGÂNICA
+  # ───────────────────────────────────────────
+  oferta_leve:
+    nome: "Oferta Leve / Urgência Orgânica"
+    descricao: "Menciona disponibilidade, pagamento na entrega ou estoque — sem cara de anúncio"
+    funil: fundo
+    gatilho_emocional: Urgência Suave + Confiança
+    estrutura:
+      hook: "Pra quem me pergunta como pagar... deixa eu mostrar"
+      desenvolvimento: "Explica as opções de pagamento de forma simples e direta"
+      urgencia: "Menciona disponibilidade sem pressão ('enquanto tem na minha região')"
+      cta: "Link na bio — você escolhe como se sentir mais segura"
+    duracao_ideal: "20–35 segundos"
+    visual: "Tela do celular ou narração simples, sem fundo de venda"
+    restricoes:
+      - "NUNCA usar 'oferta', 'promoção', 'desconto' sem ser verdade"
+      - "NUNCA criar falsa urgência"
+      - "Sempre framing de escolha, nunca de pressão"
+
+# ─── MAPEAMENTO DE FUNIL ───
+
+funil:
+  descricao: "Mix recomendado para calendário de conteúdo HerbCitrum"
+  distribuicao:
+    topo_descoberta:
+      percentual: 40
+      objetivo: "Atingir novas pessoas, gerar identificação, parar o scroll"
+      tipos:
+        - descoberta
+        - storytelling
+        - educativo
+        - pov
+    meio_educacao_prova:
+      percentual: 30
+      objetivo: "Aprofundar confiança, apresentar prova social, responder objeções"
+      tipos:
+        - before_after_emocional
+        - depoimento_terceira
+        - resposta_comentario
+        - bastidor
+    fundo_ativacao:
+      percentual: 30
+      objetivo: "Converter quem já segue, acionar link, facilitar a compra"
+      tipos:
+        - rotina_matinal
+        - oferta_leve
+        - resposta_comentario  # reaproveitável com CTA mais direto
+
+# ─── REGRAS DE OURO DO CONTEÚDO ORGÂNICO ───
+
+regras_ouro:
+  - numero: 1
+    regra: "Os primeiros 3 segundos decidem tudo. Hook na alma da Claudinha."
+  - numero: 2
+    regra: "Nunca mostre o produto por mais de 5 segundos seguidos."
+  - numero: 3
+    regra: "Fale DO problema antes de falar da solução."
+  - numero: 4
+    regra: "Use linguagem da Claudinha, não linguagem de vendedor."
+  - numero: 5
+    regra: "O CTA deve parecer um favor, não um comando: 'deixo no link da bio' > 'compre agora'."
+  - numero: 6
+    regra: "Ambiente real > fundo branco. Cara real > modelo perfeita."
+  - numero: 7
+    regra: "Resultado específico > promessa genérica. 'Em 5 dias desinchei' > 'resultado garantido'."
+  - numero: 8
+    regra: "Uma mensagem por vídeo. Nunca tente vender múltiplos benefícios de uma vez."
+
+# ─── ANTI-PADRÕES (o que mata o orgânico) ───
+
+anti_padroes:
+  - "Logo do produto aparece no início"
+  - "Voz animada de locutor de propaganda"
+  - "Fundo branco ou fundo infinito"
+  - "Texto 'OFERTA IMPERDÍVEL' ou 'COMPRE AGORA'"
+  - "Antes e depois com música dramática"
+  - "Criadora segurando produto para câmera como foto de catálogo"
+  - "Promessas que médico não assinaria"
+  - "Hashtags como #publi #publicidade #ad"

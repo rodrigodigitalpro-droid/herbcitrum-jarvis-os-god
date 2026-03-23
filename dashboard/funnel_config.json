@@ -1,0 +1,18 @@
+{
+  "_description": "Configuração de mix de funil e calendário do JARVIS COO",
+  "_updated_at": "2026-03-21T00:00:00",
+  "_updated_by": "sistema (valor inicial)",
+  "targets": {
+    "topo": 50,
+    "meio": 30,
+    "fundo": 20,
+    "_timeframe": "semana"
+  },
+  "calendar": {
+    "emphasis": "topo",
+    "timeframe": "semana",
+    "instruction": "Distribuição padrão: 50% topo, 30% meio, 20% fundo",
+    "_updated_at": "2026-03-21T00:00:00"
+  },
+  "history": []
+}

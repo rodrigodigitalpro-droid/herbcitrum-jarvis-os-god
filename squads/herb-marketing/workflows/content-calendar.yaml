@@ -1,0 +1,38 @@
+name: content-calendar
+version: "1.0.0"
+description: "Planejamento semanal ou mensal de conteúdo com mix equilibrado"
+squad: herb-marketing
+trigger: "@hm-orchestrator *calendar | @hm-strategist *plan-week"
+execution: sequential
+
+phases:
+
+  - id: plan
+    name: "Planejar Mix"
+    agent: hm-strategist
+    task: hm-strategist-plan-calendar
+    inputs:
+      - periodo
+      - volume_posts_semana
+      - historico_recente
+    outputs:
+      - calendario_planejado
+
+  - id: validate-plan
+    name: "Validar Mix com Persona"
+    agent: hm-persona
+    task: hm-persona-map-claudinha
+    inputs:
+      - calendario_planejado
+    outputs:
+      - validacao_mix
+
+  - id: deliver-calendar
+    name: "Entregar Calendário"
+    agent: hm-orchestrator
+    inputs:
+      - calendario_planejado
+      - validacao_mix
+    outputs:
+      - calendario_final
+      - proximo_a_produzir
